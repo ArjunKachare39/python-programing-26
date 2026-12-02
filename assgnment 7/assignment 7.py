@@ -10,7 +10,7 @@ df = pd.read_csv("sales_data.csv")
 month_order = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
                "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
-# 1. LINE PLOT - Monthly Sales Trend
+# 1. LINE PLOT - Monthly sales trend
 monthly_sales = df.groupby("Month")["Sales"].sum()
 monthly_sales = monthly_sales.reindex(month_order).dropna()
 
@@ -23,7 +23,7 @@ plt.grid(True)
 plt.show()
 
 
-# 2. BAR PLOT - Sales by Category
+# 2. BAR PLOT - Sales by category
 category_sales = df.groupby("Category")["Sales"].sum()
 
 plt.figure(figsize=(8, 5))
@@ -36,7 +36,7 @@ plt.tight_layout()
 plt.show()
 
 
-# 3. SCATTER PLOT - Advertising Spend vs Sales
+# 3. SCATTER PLOT - Advertising spend vs sales
 plt.figure(figsize=(8, 5))
 sns.scatterplot(data=df, x="AdSpend", y="Sales", hue="Category")
 plt.title("Advertising Spend vs Sales")
@@ -46,7 +46,7 @@ plt.tight_layout()
 plt.show()
 
 
-# 4. HEATMAP - Correlation Between Numerical Variables
+# 4. HEATMAP - Correlation between numerical variables
 numeric_data = df[["AdSpend", "Sales", "Units", "Profit"]]
 correlation = numeric_data.corr()
 
